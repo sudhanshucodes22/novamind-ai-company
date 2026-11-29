@@ -80,9 +80,9 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   const info = getEngineInfo();
   console.log(
-    `[NovaMind Server] Listening on http://localhost:${PORT} | Engine: ${info.engine} (${info.model}) | DB: SQLite WAL`
+    `[NovaMind Server] Listening on http://0.0.0.0:${PORT} | Engine: ${info.engine} (${info.model}) | DB: SQLite WAL`
   );
 });
