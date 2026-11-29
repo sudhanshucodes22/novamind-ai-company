@@ -1,0 +1,700 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #060608;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Deep graphite/black canvas with multi-layered atmospheric depth lighting */
+.studio-backdrop {
+  background:
+    radial-gradient(50% 54% at 73% 36%, rgba(226, 232, 240, 0.068) 0%, rgba(224, 125, 56, 0.036) 38%, transparent 74%),
+    radial-gradient(46% 42% at 50% 68%, rgba(224, 125, 56, 0.028) 0%, transparent 70%),
+    radial-gradient(40% 36% at 12% 8%, rgba(255, 255, 255, 0.032) 0%, transparent 62%),
+    linear-gradient(180deg, #060608 0%, #09090e 48%, #07070b 78%, #050507 100%);
+}
+
+/* Subtle architectural dot matrix behind spatial workforce and workspaces */
+.spatial-dot-field {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 25%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 25%, transparent 90%);
+}
+
+/* Ultra-fine tactile editorial film grain */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  mix-blend-mode: overlay;
+}
+
+/* Sculpted futuristic display typography (Sora) — crisp at both hero and section scales */
+.hero-headline {
+  font-family: 'Sora', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.65rem, 1.55rem + 2.9vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.hero-headline-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4ec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-headline-amber {
+  font-weight: 600;
+  background: linear-gradient(145deg, #ffe0b5 0%, #f59c4a 48%, #c96422 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(242, 156, 80, 0.28));
+}
+
+.section-headline {
+  font-family: 'Sora', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.25rem, 1.45rem + 2.2vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+
+.body-copy {
+  max-width: 54ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Refined animated underline + light sweep on "Orchestrated" */
+@keyframes orchestratedSweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.95;
+  }
+
+  75% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateX(210%);
+    opacity: 0;
+  }
+}
+
+.orchestrated-highlight {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  background: linear-gradient(155deg, #ffd29d 0%, #f09646 48%, #c86a29 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orchestrated-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(224, 125, 56, 0.15) 0%, rgba(242, 156, 80, 0.72) 50%, rgba(224, 125, 56, 0.15) 100%);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.orchestrated-underline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #fff7ed, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orchestrated-underline::after {
+    animation: orchestratedSweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Pill command bar with subtle top-edge light catch & restrained warm amber focus */
+.command-pill {
+  position: relative;
+  background: linear-gradient(90deg, rgba(18, 18, 23, 0.9) 0%, rgba(12, 12, 16, 0.95) 72%, rgba(26, 18, 13, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 48px -14px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    8px 0 26px -12px rgba(224, 125, 56, 0.25);
+}
+
+.command-pill:focus-within {
+  border-color: rgba(224, 125, 56, 0.58);
+  box-shadow:
+    0 20px 48px -14px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 32px -8px rgba(224, 125, 56, 0.34);
+}
+
+/* AI CEO Reference Glass Surfaces */
+.ceo-glass-panel {
+  background: linear-gradient(165deg, rgba(20, 19, 25, 0.84) 0%, rgba(10, 10, 14, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+}
+
+.ceo-objective-card {
+  position: relative;
+  background:
+    radial-gradient(65% 85% at 8% 6%, rgba(232, 134, 58, 0.16) 0%, transparent 68%),
+    linear-gradient(165deg, rgba(22, 19, 24, 0.9) 0%, rgba(10, 10, 14, 0.95) 100%);
+  border: 1px solid rgba(242, 156, 80, 0.24);
+  box-shadow:
+    0 26px 64px -20px rgba(0, 0, 0, 0.92),
+    0 0 38px -18px rgba(224, 125, 56, 0.28),
+    inset 0 1px 0 rgba(255, 236, 214, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.ceo-orbital-bubble {
+  background:
+    radial-gradient(75% 75% at 28% 18%, rgba(255, 255, 255, 0.11) 0%, rgba(22, 21, 28, 0.78) 55%, rgba(9, 9, 13, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 18px 42px -12px rgba(0, 0, 0, 0.88),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.ceo-orbital-bubble-active {
+  border-color: rgba(242, 156, 80, 0.52);
+  box-shadow:
+    0 20px 46px -12px rgba(0, 0, 0, 0.92),
+    0 0 28px -8px rgba(242, 156, 80, 0.36),
+    inset 0 1px 1px rgba(255, 238, 214, 0.22);
+}
+
+/* Native <dialog> scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(4, 4, 7, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Fine hairline divider */
+.hairline-border-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+/* Staggered entrance animations respecting reduced-motion preferences */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.animate-entrance {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeSlideUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+.animate-entrance-delay-1 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeSlideUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+}
+
+.animate-entrance-delay-2 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeSlideUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+}
+
+/* Kinetic Agent Motif Animations (gated behind prefers-reduced-motion) */
+@keyframes motifOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes motifOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes motifBreathe {
+
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes motifDashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes synapsePulseFlow {
+  from {
+    stroke-dashoffset: 240;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motif-spin-slow {
+    transform-origin: center;
+    animation: motifOrbitSlow 22s linear infinite;
+  }
+
+  .motif-spin-reverse {
+    transform-origin: center;
+    animation: motifOrbitReverse 28s linear infinite;
+  }
+
+  .motif-breathe {
+    transform-origin: center;
+    animation: motifBreathe 4.2s ease-in-out infinite;
+  }
+
+  .motif-dash-flow {
+    animation: motifDashFlow 3.4s linear infinite;
+  }
+
+  .synapse-signal-active {
+    stroke-dasharray: 28 212;
+    animation: synapsePulseFlow 2.1s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  }
+}
+
+/* How It Works — Realistic 3D Machined Cube Boxes */
+.how-cube-scene {
+  perspective: 1100px;
+}
+
+.how-cube-box {
+  position: relative;
+  transform-style: preserve-3d;
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(
+      115% 88% at var(--mx, 28%) var(--my, 12%),
+      rgba(255, 255, 255, 0.095) 0%,
+      transparent 56%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(32, 33, 44, 0.94) 0%,
+      rgba(16, 17, 23, 0.97) 48%,
+      rgba(8, 8, 12, 0.99) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-top-color: rgba(255, 255, 255, 0.26);
+  border-left-color: rgba(255, 255, 255, 0.18);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 2px 0 0 #1e1f29,
+    0 4px 0 0 #171820,
+    0 6px 0 0 #111219,
+    0 8px 0 0 #0c0c11,
+    0 10px 0 0 #07070b,
+    0 26px 52px -12px rgba(0, 0, 0, 0.94),
+    0 40px 72px -22px rgba(0, 0, 0, 0.86),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.how-cube-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 26%,
+    transparent 52%
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  padding: 1px;
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.how-cube-box-featured {
+  background:
+    radial-gradient(
+      115% 88% at var(--mx, 28%) var(--my, 12%),
+      rgba(242, 156, 80, 0.18) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      70% 60% at 85% 92%,
+      rgba(224, 125, 56, 0.08) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(40, 29, 24, 0.94) 0%,
+      rgba(19, 15, 16, 0.97) 48%,
+      rgba(9, 8, 11, 0.99) 100%
+    );
+  border-color: rgba(242, 156, 80, 0.34);
+  border-top-color: rgba(255, 224, 184, 0.45);
+  border-left-color: rgba(242, 156, 80, 0.28);
+  border-bottom-color: rgba(224, 125, 56, 0.16);
+  box-shadow:
+    0 2px 0 0 #312016,
+    0 4px 0 0 #261810,
+    0 6px 0 0 #1c120c,
+    0 8px 0 0 #130c08,
+    0 10px 0 0 #090605,
+    0 26px 56px -12px rgba(0, 0, 0, 0.94),
+    0 32px 68px -18px rgba(224, 125, 56, 0.26),
+    inset 0 1.5px 0 rgba(255, 232, 204, 0.28),
+    inset 1px 0 0 rgba(242, 156, 80, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .how-cube-box:hover {
+    transform: translateY(-7px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    border-color: rgba(242, 156, 80, 0.36);
+    border-top-color: rgba(255, 236, 214, 0.42);
+    box-shadow:
+      0 2px 0 0 #232430,
+      0 4px 0 0 #1a1b24,
+      0 6px 0 0 #13141c,
+      0 8px 0 0 #0d0e14,
+      0 10px 0 0 #08080c,
+      0 34px 64px -14px rgba(0, 0, 0, 0.96),
+      0 0 38px -14px rgba(224, 125, 56, 0.34),
+      inset 0 1.5px 0 rgba(255, 240, 224, 0.3),
+      inset 1px 0 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.75);
+  }
+
+  .how-cube-box-featured:hover {
+    border-color: rgba(242, 156, 80, 0.56);
+    border-top-color: rgba(255, 236, 208, 0.58);
+    box-shadow:
+      0 2px 0 0 #3a2619,
+      0 4px 0 0 #2c1c12,
+      0 6px 0 0 #20140d,
+      0 8px 0 0 #150d08,
+      0 10px 0 0 #0a0604,
+      0 36px 68px -14px rgba(0, 0, 0, 0.96),
+      0 34px 72px -14px rgba(224, 125, 56, 0.36),
+      inset 0 1.5px 0 rgba(255, 238, 214, 0.36),
+      inset 1px 0 0 rgba(242, 156, 80, 0.22),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-cube-box,
+  .how-cube-box:hover {
+    transform: none !important;
+    transition: border-color 0.2s ease !important;
+  }
+}
+
+/* Custom scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22222a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #343440;
+}
+
+/* ============================================================================
+   INTERACTIVE SPOTLIGHT CARDS, JARVIS REACTOR & KINETIC ANIMATIONS
+   ============================================================================ */
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color, rgba(242, 156, 80, 0.18)),
+    transparent 68%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes jarvisOrbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvisOrbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes jarvisPulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes jarvisSonar {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvisWaveBar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.35);
+  }
+}
+
+@keyframes tickerMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes barShimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+.animate-jarvis-cw {
+  animation: jarvisOrbitCW 14s linear infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-ccw {
+  animation: jarvisOrbitCCW 9s linear infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-pulse {
+  animation: jarvisPulse 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-sonar {
+  animation: jarvisSonar 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-bar {
+  animation: jarvisWaveBar var(--bar-speed, 1.35s) ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.bar-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  animation: barShimmer 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ticker-wrap {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.ticker-wrap:hover .animate-ticker {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card,
+  .spotlight-card::before {
+    transition: none !important;
+  }
+
+  .animate-jarvis-cw,
+  .animate-jarvis-ccw,
+  .animate-jarvis-pulse,
+  .animate-jarvis-sonar,
+  .animate-jarvis-bar,
+  .bar-shimmer::after,
+  .animate-ticker {
+    animation: none !important;
+  }
+}
